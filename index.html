@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gestpsi | Gestão clínica inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section class="auth-shell" id="auth-shell">
+        <div class="auth-brand"><span class="brand-mark"><i class="fas fa-brain"></i></span><span>gestpsi</span></div>
+        <div class="auth-panel">
+            <div class="auth-copy">
+                <p class="eyebrow">Cuidado que cabe na rotina</p>
+                <h1>Seu atendimento, mais presente e organizado.</h1>
+                <p>Uma central tranquila para acompanhar pessoas, sessões, recebimentos e documentos clínicos com clareza.</p>
+                <div class="trust-note"><i class="fas fa-shield-halved"></i><span>Dados protegidos por sessão segura. Nunca compartilhe sua senha.</span></div>
+            </div>
+            <div class="auth-card">
+                <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Entrar</button><button class="auth-tab" data-auth-mode="register">Criar conta</button></div>
+                <form id="login-form" class="auth-form">
+                    <h2>Bem-vindo de volta</h2><p class="form-hint">Acesse seu espaço profissional.</p>
+                    <label for="login-email">E-mail profissional</label><input id="login-email" type="email" autocomplete="email" required placeholder="voce@consultorio.com">
+                    <label for="login-password">Senha</label><input id="login-password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+                    <button class="btn-primary auth-submit" type="submit">Entrar no gestpsi <i class="fas fa-arrow-right"></i></button>
+                </form>
+                <form id="register-form" class="auth-form is-hidden">
+                    <h2>Comece seu espaço</h2><p class="form-hint">Crie uma conta profissional em poucos passos.</p>
+                    <label for="register-name">Nome completo</label><input id="register-name" type="text" autocomplete="name" required minlength="2" placeholder="Seu nome">
+                    <label for="register-email">E-mail profissional</label><input id="register-email" type="email" autocomplete="email" required placeholder="voce@consultorio.com">
+                    <label for="register-password">Senha forte</label><input id="register-password" type="password" autocomplete="new-password" required minlength="12" placeholder="No mínimo 12 caracteres">
+                    <button class="btn-primary auth-submit" type="submit">Criar minha conta <i class="fas fa-arrow-right"></i></button>
+                </form>
+                <p class="auth-message" id="auth-message" role="alert"></p>
+            </div>
+        </div>
+    </section>
+    <div class="container is-hidden">
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-brain"></i> gestpsi</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" onclick="showSection('dashboard', this)"><i class="fas fa-home"></i> <span>Visão geral</span></li>
+                    <li onclick="showSection('pacientes', this)"><i class="fas fa-users"></i> <span>Pacientes</span></li>
+                    <li onclick="showSection('agenda', this)"><i class="fas fa-calendar-days"></i> <span>Agenda</span></li>
+                    <li onclick="showSection('relatorios', this)"><i class="fas fa-file-waveform report-nav-icon"></i> <span>Documentos IA</span></li>
+                    <li onclick="showSection('escalas', this)"><i class="fas fa-chart-simple"></i> <span>Escalas</span></li>
+                    <li onclick="showSection('biblioteca', this)"><i class="fas fa-book-open"></i> <span>Biblioteca</span></li>
+                    <li onclick="showSection('financeiro', this)"><i class="fas fa-arrow-trend-up"></i> <span>Financeiro</span></li>
+                    <li onclick="showSection('blog', this)"><i class="fas fa-pen-to-square"></i> <span>Blog & Site</span></li>
+                    <li onclick="showSection('configuracoes', this)"><i class="fas fa-sliders"></i> <span>Configurações</span></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <header>
+                <h1 id="page-title">Visão Geral</h1>
+                <div class="user-info">
+                    <span>Dr. Psicólogo</span>
+                    <i class="fas fa-user-circle"></i>
+                    <button class="icon-button" type="button" onclick="sair()" title="Sair"><i class="fas fa-arrow-right-from-bracket"></i></button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="section active">
+                <div class="welcome-row"><div><p class="eyebrow">Quinta-feira, 20 de agosto</p><h2>Bom dia, <span id="welcome-name">profissional</span>.</h2><p class="section-subtitle">Aqui está o ritmo do seu consultório hoje.</p></div><button onclick="showSection('agenda', document.querySelector('nav li:nth-child(3)'))" class="btn-primary"><i class="fas fa-plus"></i> Novo atendimento</button></div>
+                <div class="cards-grid">
+                    <div class="card stat">
+                        <h3>Pacientes Ativos</h3>
+                        <p class="number" id="count-pacientes">0</p>
+                    </div>
+                    <div class="card stat">
+                        <h3>Próximas Sessões</h3>
+                        <p class="number" id="count-agenda">0</p>
+                    </div>
+                    <div class="card stat">
+                        <h3>Faturamento Mês</h3>
+                        <p class="number" id="count-financeiro">R$ 0,00</p>
+                    </div>
+                </div>
+                <div class="analytics-grid">
+                    <section class="card chart-card chart-wide">
+                        <div class="card-heading"><div><p class="eyebrow">Visão de desempenho</p><h3>Atendimentos realizados</h3></div><div class="chart-switcher"><button class="chart-period active" data-chart-period="week">7 dias</button><button class="chart-period" data-chart-period="month">30 dias</button></div></div>
+                        <div class="chart-wrap"><canvas id="sessions-chart" aria-label="Gráfico de atendimentos realizados"></canvas><div class="chart-tooltip" id="sessions-tooltip"></div></div>
+                    </section>
+                    <section class="card chart-card">
+                        <div class="card-heading"><div><p class="eyebrow">Visão financeira</p><h3>Receita por status</h3></div><i class="fas fa-chart-pie chart-icon"></i></div>
+                        <div class="donut-layout"><div class="donut-chart" id="finance-donut"><strong id="finance-percent">0%</strong><span>recebido</span></div><div class="chart-legend"><span><i class="legend-dot received"></i>Recebido <strong id="received-total">R$ 0,00</strong></span><span><i class="legend-dot pending"></i>Pendente <strong id="pending-total">R$ 0,00</strong></span></div></div>
+                    </section>
+                </div>
+                <div class="dashboard-grid"><div class="card session-card"><div class="card-heading"><div><p class="eyebrow">Agenda de hoje</p><h3>Próximos atendimentos</h3></div><button class="text-button" onclick="showSection('agenda', document.querySelector('nav li:nth-child(3)'))">Ver agenda <i class="fas fa-arrow-right"></i></button></div><ul class="list-group" id="lista-sessoes"><li class="empty-list"><i class="fas fa-calendar-check"></i><span>Nenhum atendimento agendado ainda.</span></li></ul></div><div class="card progress-card"><div class="card-heading"><div><p class="eyebrow">Seu espaço</p><h3>Consultório em ordem</h3></div><i class="fas fa-sun soft-icon"></i></div><div class="progress-line"><span style="width: 72%"></span></div><strong>72% do seu perfil completo</strong><p>Adicione seus dados profissionais para personalizar documentos.</p><button class="text-button" onclick="showSection('configuracoes', document.querySelector('nav li[onclick*=\"configuracoes\"]'))">Completar perfil <i class="fas fa-arrow-right"></i></button></div></div>
+            </section>
+
+            <!-- PACIENTES -->
+            <section id="pacientes" class="section">
+                <div class="controls">
+                    <input type="search" id="busca-paciente" placeholder="Buscar por nome ou prontuário..." onkeyup="filtrarPacientes()">
+                    <button onclick="abrirModalPaciente()" class="btn-primary"><i class="fas fa-plus"></i> Novo Paciente</button>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Perfil</th>
+                            <th>Último atendimento</th>
+                            <th>Acompanhamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-pacientes">
+                        <!-- Dados inseridos via JS -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- AGENDA -->
+            <section id="agenda" class="section">
+                <div class="section-intro"><div><p class="eyebrow">Planeje com calma</p><h2>Agenda de atendimentos</h2><p>Registre a sessão e encontre o prontuário direto do calendário.</p></div><button onclick="abrirModalSessao()" class="btn-primary"><i class="fas fa-plus"></i> Novo atendimento</button></div>
+                <div class="calendar-header">
+                    <button onclick="mudarMes(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="mes-ano">Agenda</h3>
+                    <button onclick="mudarMes(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendario">
+                    <!-- Dias gerados via JS -->
+                </div>
+                <div class="appointment-note"><i class="fas fa-bell"></i><div><strong>Confirmações automáticas</strong><span>Conecte um canal de mensagens para avisar seus pacientes com antecedência.</span></div><button class="text-button">Configurar</button></div>
+                <div class="modal" id="modal-sessao">
+                    <div class="modal-content">
+                        <div class="modal-heading"><div><p class="eyebrow">Agenda</p><h3>Agendar sessão</h3></div><button class="modal-close" type="button" onclick="fecharModal('modal-sessao')" aria-label="Fechar"><i class="fas fa-xmark"></i></button></div>
+                        <label for="sessao-paciente">Paciente</label><input type="text" id="sessao-paciente" placeholder="Nome do paciente" autocomplete="off">
+                        <label for="sessao-data">Data</label><input type="date" id="sessao-data">
+                        <label for="sessao-hora">Horário</label><input type="time" id="sessao-hora">
+                        <label for="sessao-tipo">Tipo de atendimento</label><select id="sessao-tipo"><option>Consulta</option><option>Devolutiva</option><option>Reunião com responsáveis</option><option>Supervisão</option></select>
+                        <div class="modal-actions"><button onclick="salvarSessao()" class="btn-primary">Salvar atendimento</button><button onclick="fecharModal('modal-sessao')" class="btn-secondary">Cancelar</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINANCEIRO -->
+            <section id="financeiro" class="section">
+                <div class="controls">
+                    <button onclick="abrirModalFinanceiro()" class="btn-primary"><i class="fas fa-plus"></i> Lançar Pagamento</button>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Paciente</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-financeiro"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- BLOG / SITE -->
+            <section id="blog" class="section">
+                <div class="controls">
+                    <button onclick="criarPost()" class="btn-primary"><i class="fas fa-pen"></i> Novo Artigo</button>
+                </div>
+                <div id="lista-posts" class="grid-posts">
+                    <!-- Posts gerados via JS -->
+                </div>
+            </section>
+
+            <section id="relatorios" class="section">
+                <div class="section-intro report-intro"><div class="section-title-with-icon"><span class="report-icon"><i class="fas fa-file-waveform"></i></span><div><p class="eyebrow">Assistente clínico</p><h2>Relatórios com revisão humana</h2><p>Organize observações em um rascunho claro. A IA não diagnostica e nada é salvo sem sua revisão.</p></div></div><span class="privacy-badge"><i class="fas fa-lock"></i> Privado</span></div>
+                <div class="report-layout">
+                    <form class="card report-form" id="report-form"><label for="report-patient">Paciente</label><input id="report-patient" required maxlength="120" placeholder="Nome ou identificador interno"><label for="report-period">Período</label><input id="report-period" required maxlength="80" placeholder="Ex.: Março de 2026"><label for="report-observations">Observações da sessão</label><textarea id="report-observations" required minlength="20" maxlength="10000" placeholder="Descreva fatos observáveis, evolução e pontos para revisão..."></textarea><button class="btn-primary" type="submit"><i class="fas fa-wand-magic-sparkles"></i> Gerar rascunho</button></form>
+                    <article class="card report-output" id="report-output"><div class="empty-state"><i class="fas fa-file-lines"></i><h3>Seu relatório aparecerá aqui</h3><p>Preencha os campos ao lado. Revise o texto antes de usar em qualquer documento clínico.</p></div></article>
+                </div>
+            </section>
+
+            <section id="escalas" class="section"><div class="section-intro"><div><p class="eyebrow">Avaliações padronizadas</p><h2>Escalas e rastreios</h2><p>Organize respostas, resultados e próximos passos em um só lugar.</p></div><span class="privacy-badge"><i class="fas fa-circle-check"></i> Protocolos</span></div><div class="feature-grid"><article class="feature-card"><span class="feature-icon lavender"><i class="fas fa-brain"></i></span><h3>SNAP-IV</h3><p>Atenção, hiperatividade e comportamento.</p><div class="feature-meta">26 itens <span>•</span> Pontuação automática</div><button class="btn-secondary" onclick="iniciarEscala('SNAP-IV')">Iniciar avaliação</button></article><article class="feature-card"><span class="feature-icon peach"><i class="fas fa-magnifying-glass"></i></span><h3>M-CHAT-R</h3><p>Rastreamento inicial do desenvolvimento.</p><div class="feature-meta">20 itens <span>•</span> Resultado imediato</div><button class="btn-secondary" onclick="iniciarEscala('M-CHAT-R')">Iniciar avaliação</button></article><article class="feature-card"><span class="feature-icon mint"><i class="fas fa-chart-pie"></i></span><h3>Rastreio de aprendizagem</h3><p>Registre hipóteses e observações de forma estruturada.</p><div class="feature-meta">Guiado <span>•</span> Exportável</div><button class="btn-secondary" onclick="iniciarEscala('Rastreio de aprendizagem')">Iniciar avaliação</button></article></div></section>
+
+            <section id="biblioteca" class="section"><div class="section-intro"><div><p class="eyebrow">Materiais para a prática</p><h2>Biblioteca clínica</h2><p>Encontre atividades por área, faixa etária e objetivo.</p></div><button class="btn-primary" onclick="criarMaterial()"><i class="fas fa-plus"></i> Criar material</button></div><div class="library-toolbar"><div class="library-search"><i class="fas fa-search"></i><input type="search" placeholder="Buscar atividade, tema ou habilidade..."></div><div class="filter-chips"><button class="chip active">Todos</button><button class="chip">Leitura</button><button class="chip">TEA</button><button class="chip">Atenção</button></div></div><div class="library-grid"><article class="material-card"><div class="material-cover cover-sky"><i class="fas fa-font"></i></div><div class="material-content"><span>Leitura</span><h3>Trilha das sílabas</h3><p>Consciência fonológica e leitura inicial.</p><button class="text-button" onclick="mostrarToast('Material aberto para consulta.')">Abrir material <i class="fas fa-arrow-right"></i></button></div></article><article class="material-card"><div class="material-cover cover-peach"><i class="fas fa-puzzle-piece"></i></div><div class="material-content"><span>Atenção</span><h3>Desafio do foco</h3><p>Atividade rápida para atenção sustentada.</p><button class="text-button" onclick="mostrarToast('Material aberto para consulta.')">Abrir material <i class="fas fa-arrow-right"></i></button></div></article><article class="material-card"><div class="material-cover cover-lilac"><i class="fas fa-comments"></i></div><div class="material-content"><span>TEA</span><h3>Como eu me sinto?</h3><p>Cartas para expressão e vínculo.</p><button class="text-button" onclick="mostrarToast('Material aberto para consulta.')">Abrir material <i class="fas fa-arrow-right"></i></button></div></article></div></section>
+
+            <section id="configuracoes" class="section"><div class="section-intro"><div><p class="eyebrow">Seu espaço profissional</p><h2>Configurações</h2><p>Personalize documentos, perfil e preferências de atendimento.</p></div></div><div class="settings-layout"><div class="settings-nav"><button class="settings-item active"><i class="fas fa-user"></i> Perfil profissional</button><button class="settings-item"><i class="fas fa-file-lines"></i> Documentos</button><button class="settings-item"><i class="fas fa-bell"></i> Notificações</button><button class="settings-item"><i class="fas fa-shield-halved"></i> Privacidade</button></div><form class="card settings-form"><h3>Dados que aparecem nos seus documentos</h3><label>Nome profissional<input value="Dra. Camila Oliveira"></label><label>Especialidade<input placeholder="Ex.: Psicopedagogia clínica"></label><label>Registro profissional<input placeholder="Ex.: CRP 00/00000"></label><label>Apresentação<textarea placeholder="Uma breve apresentação para seus documentos..."></textarea></label><button type="submit" class="btn-primary">Salvar alterações</button></form></div></section>
+        </main>
+    </div>
+
+    <!-- Modal Paciente -->
+    <div class="modal" id="modal-paciente">
+        <div class="modal-content">
+            <h3>Cadastrar Paciente</h3>
+            <input type="text" id="nome-paciente" placeholder="Nome Completo">
+            <input type="text" id="cpf-paciente" placeholder="CPF">
+            <input type="tel" id="email-paciente" placeholder="Email">
+            <button onclick="salvarPaciente()" class="btn-primary">Salvar</button>
+            <button onclick="fecharModal('modal-paciente')" class="btn-secondary">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Modal Financeiro -->
+    <div class="modal" id="modal-financeiro">
+        <div class="modal-content">
+            <h3>Lançar Pagamento</h3>
+            <input type="text" id="fin-paciente" placeholder="Paciente">
+            <input type="date" id="fin-data" placeholder="Data">
+            <input type="number" id="fin-valor" placeholder="Valor (R$)">
+            <select id="fin-status">
+                <option value="Pago">Pago</option>
+                <option value="Pendente">Pendente</option>
+            </select>
+            <button onclick="salvarFinanceiro()" class="btn-primary">Salvar</button>
+            <button onclick="fecharModal('modal-financeiro')" class="btn-secondary">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
